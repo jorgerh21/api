@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Si el archivo o carpeta existe f¨ªsicamente, no aplicar la regla
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todo lo dem¨¢s a index.php pasando la ruta como par¨¢metro
+RewriteRule ^(.*)$ index.php/$1 [L,QSA]
